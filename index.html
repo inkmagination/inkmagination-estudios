@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/x-icon" href="./tab_logo.png">
   <title>InkMagination Estudios | Crea, Imagina, Vive</title>
   <style>
     :root {
@@ -10,7 +11,7 @@
       --primary-dark: #2530a8;
       --accent: #f59e0b;
       --accent-red: #ef4444;
-      --bg: #f8fafc;
+      --bg: #e3e4e6;
       --card: #ffffff;
       --text: #1e293b;
       --muted: #64748b;
@@ -25,60 +26,104 @@
       line-height: 1.6;
     }
 
-    /* Header & Navegación */
-    header {
-      background: linear-gradient(135deg, #1e1b4b 0%, var(--primary) 100%);
-      color: #fff;
-      padding: 2rem 1.5rem 1.5rem;
-      text-align: center;
-      border-bottom: 5px solid #fde047;
-    }
-    header h1 { font-size: 2.2rem; letter-spacing: 1px; margin-bottom: 0.3rem; }
-    header .slogan { font-style: italic; color: #fde047; font-size: 1.15rem; font-weight: 600; }
-    header .meta { font-size: 0.85rem; color: #cbd5e1; margin-top: 0.6rem; }
-
+    /* Navbar Horizontal */
     nav {
-      background: #fff;
-      border-bottom: 1px solid var(--border);
+      background: #ffffff;
+      border-bottom: 3px solid #fde047;
       position: sticky;
       top: 0;
       z-index: 100;
       display: flex;
-      justify-content: center;
+      align-items: center;
+      justify-content: space-between;
       flex-wrap: wrap;
-      gap: 0.4rem;
-      padding: 0.75rem 1rem;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+      gap: 1rem;
+      padding: 0.65rem 2rem;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
     }
-    nav button {
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: var(--primary-dark);
+    }
+    .nav-brand img {
+      height: 44px;
+      width: auto;
+      object-fit: contain;
+    }
+    .nav-brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+    .nav-brand-text strong {
+      font-size: 1.2rem;
+      letter-spacing: 0.5px;
+      color: #1e1b4b;
+    }
+    .nav-brand-text span {
+      font-size: 0.78rem;
+      font-style: italic;
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .nav-tabs {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+    .nav-tabs button {
       background: transparent;
       border: 1px solid transparent;
-      padding: 0.55rem 1.1rem;
+      padding: 0.5rem 0.95rem;
       border-radius: 999px;
       font-weight: 600;
       color: var(--muted);
       cursor: pointer;
       transition: all 0.2s;
-      font-size: 0.95rem;
+      font-size: 0.9rem;
     }
-    nav button:hover { color: var(--primary); background: #eef2ff; }
-    nav button.active {
+    .nav-tabs button:hover {
+      color: var(--primary);
+      background: #eef2ff;
+    }
+    .nav-tabs button.active {
       background: var(--primary);
       color: #fff;
     }
 
+    /* Sub-banner informativo */
+    .sub-header {
+      background: linear-gradient(135deg, #1e1b4b 0%, var(--primary) 100%);
+      color: #fff;
+      padding: 0.9rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      font-size: 0.88rem;
+    }
+    .sub-header .slogan { color: #fde047; font-weight: 600; font-style: italic; }
+    .sub-header .meta { color: #cbd5e1; }
+
     /* Contenedor y Secciones */
-    main { max-width: 1100px; margin: 2rem auto; padding: 0 1.25rem 3rem; }
+    main { max-width: 1180px; margin: 1.5rem auto; padding: 0 1.25rem 3rem; }
     .tab-content { display: none; animation: fadeIn 0.25s ease; }
     .tab-content.active { display: block; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
 
     h2 {
-      font-size: 1.65rem;
+      font-size: 1.6rem;
       color: var(--primary-dark);
-      margin: 1.75rem 0 1rem;
+      margin: 1.5rem 0 1rem;
       padding-bottom: 0.4rem;
-      border-bottom: 2px solid #e0e7ff;
+      border-bottom: 2px solid #cbd5e1;
     }
     h3 { font-size: 1.15rem; color: var(--text); margin-bottom: 0.5rem; }
 
@@ -93,7 +138,12 @@
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 1.4rem;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.07);
     }
     .card.highlight { border-left: 5px solid var(--primary); }
     .card.accent { border-left: 5px solid var(--accent); }
@@ -101,29 +151,65 @@
     ul, ol { padding-left: 1.3rem; margin-top: 0.5rem; }
     li { margin-bottom: 0.4rem; }
 
-    /* Organigrama visual en CSS */
+    /* Hero Banner en Inicio */
+    .hero-box {
+      background: linear-gradient(135deg, #1e1b4b 0%, #312e81 60%, var(--primary) 100%);
+      color: #fff;
+      padding: 2.25rem;
+      border-radius: 16px;
+      margin-bottom: 1.75rem;
+      box-shadow: 0 10px 25px rgba(30, 27, 75, 0.15);
+    }
+    .hero-box h1 { font-size: 2rem; margin-bottom: 0.5rem; }
+    .hero-box p { color: #e2e8f0; max-width: 720px; margin-bottom: 1.25rem; font-size: 1.05rem; }
+    .hero-actions { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+    .btn-primary, .btn-outline {
+      padding: 0.65rem 1.3rem;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      font-size: 0.95rem;
+      transition: all 0.2s;
+    }
+    .btn-primary { background: #fde047; color: #1e1b4b; }
+    .btn-primary:hover { background: #facc15; }
+    .btn-outline { background: rgba(255,255,255,0.12); color: #fff; border: 1px solid rgba(255,255,255,0.35); }
+    .btn-outline:hover { background: rgba(255,255,255,0.22); }
+
+    /* Organigrama Lado a Lado (HTML izquierda + Imagen derecha) */
+    .org-split {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 1.5rem;
+      align-items: start;
+      margin: 1.25rem 0 2rem;
+    }
     .org-tree {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 1.5rem;
-      margin: 1.5rem 0 2rem;
+      gap: 1.25rem;
+      background: #fff;
+      padding: 1.5rem;
+      border-radius: 12px;
+      border: 1px solid var(--border);
     }
     .org-level {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 1.25rem;
+      gap: 1rem;
       width: 100%;
     }
     .org-node {
       background: #fff;
       border: 2px solid var(--primary);
       border-radius: 12px;
-      padding: 1rem 1.25rem;
+      padding: 0.85rem 1rem;
       text-align: center;
-      min-width: 220px;
-      max-width: 300px;
+      flex: 1 1 200px;
+      max-width: 260px;
       box-shadow: 0 4px 10px rgba(59, 73, 223, 0.08);
     }
     .org-node.ceo { background: #eef2ff; border-width: 3px; }
@@ -131,13 +217,116 @@
       display: inline-block;
       background: var(--primary);
       color: #fff;
-      font-size: 0.75rem;
-      padding: 0.2rem 0.65rem;
+      font-size: 0.72rem;
+      padding: 0.2rem 0.6rem;
       border-radius: 999px;
-      margin-top: 0.3rem;
+      margin-top: 0.25rem;
       font-weight: 600;
     }
-    .org-node p { font-size: 0.85rem; color: var(--muted); margin-top: 0.6rem; }
+    .org-node p { font-size: 0.82rem; color: var(--muted); margin-top: 0.5rem; }
+
+    .org-image-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+      text-align: center;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+    .org-image-card img {
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      margin-top: 0.75rem;
+    }
+
+    /* Cards Verticales para Cartera de Servicios */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.35rem;
+      margin-top: 1rem;
+    }
+    .service-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-top: 5px solid var(--primary);
+      border-radius: 14px;
+      padding: 1.6rem 1.4rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+    .service-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 24px rgba(59, 73, 223, 0.12);
+    }
+    .service-card.featured {
+      border-top-color: var(--accent);
+      background: linear-gradient(to bottom, #fffbeb 0%, #ffffff 28%);
+    }
+    .service-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 12px;
+      background: #eef2ff;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      margin-bottom: 1rem;
+    }
+    .service-card.featured .service-icon {
+      background: #fef3c7;
+    }
+    .service-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--primary);
+      margin-bottom: 0.35rem;
+    }
+    .service-card p {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin: 0.5rem 0 1.25rem;
+    }
+    .service-meta {
+      border-top: 1px solid var(--border);
+      padding-top: 1rem;
+      margin-top: auto;
+    }
+    .service-price {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #1e1b4b;
+    }
+    .service-time {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin: 0.25rem 0 0.9rem;
+    }
+    .btn-service {
+      width: 100%;
+      padding: 0.6rem;
+      border-radius: 8px;
+      border: 1px solid var(--primary);
+      background: #eef2ff;
+      color: var(--primary-dark);
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-service:hover {
+      background: var(--primary);
+      color: #fff;
+    }
 
     /* Tablas */
     .table-wrap { overflow-x: auto; margin-bottom: 1.5rem; }
@@ -165,23 +354,14 @@
     .foda-d { border-top: 4px solid #f59e0b; }
     .foda-a { border-top: 4px solid #dc2626; }
 
-    /* Plano de oficina */
-    .floorplan {
-      display: grid;
-      grid-template-columns: 2fr 1.5fr 1.5fr;
-      gap: 0.75rem;
-      background: #e2e8f0;
-      padding: 1rem;
-      border-radius: 12px;
-      margin-top: 1rem;
-    }
-    .room {
-      background: #fff;
-      border: 2px dashed #94a3b8;
+    /* Imagenes dentro de cards */
+    .img-full {
+      width: 100%;
+      max-width: 780px;
+      display: block;
+      margin: 1rem auto 0;
       border-radius: 8px;
-      padding: 1.2rem;
-      text-align: center;
-      font-weight: 600;
+      border: 1px solid var(--border);
     }
 
     /* Hoja membretada y Contacto */
@@ -195,6 +375,21 @@
       box-shadow: 0 4px 15px rgba(0,0,0,0.05);
     }
 
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      margin-top: 0.75rem;
+    }
+    .contact-form input, .contact-form select, .contact-form textarea {
+      width: 100%;
+      padding: 0.65rem 0.85rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+
     footer {
       text-align: center;
       padding: 1.5rem;
@@ -202,31 +397,62 @@
       color: #cbd5e1;
       font-size: 0.9rem;
     }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .org-split { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 850px) {
+      nav { padding: 0.75rem 1rem; justify-content: center; }
+      .nav-tabs { justify-content: center; }
+      .sub-header { justify-content: center; text-align: center; }
+    }
   </style>
 </head>
 <body>
 
-  <header>
-    <h1>INKMAGINATION ESTUDIOS</h1>
-	<img src="logo.png" alt="Logo InkMagination" style="max-width:180px;">
-    <div class="slogan">"Crea, Imagina, Vive"</div>
-    <div class="meta">
-      TecNM - Instituto Tecnológico de La Paz | Taller de Administración | 23 de octubre de 2026
-    </div>
-  </header>
-
+  <!-- BARRA DE NAVEGACIÓN HORIZONTAL -->
   <nav>
-    <button class="active" onclick="openTab('inicio', this)">Inicio</button>
-    <button onclick="openTab('organigrama', this)">Organigrama y Puestos</button>
-    <button onclick="openTab('cultura', this)">Cultura y Dirección</button>
-    <button onclick="openTab('finanzas', this)">Finanzas y Servicios</button>
-    <button onclick="openTab('contacto', this)">Contacto y Equipo</button>
+    <a href="#" class="nav-brand" onclick="openTab('inicio', document.querySelector('.nav-tabs button')); return false;">
+      <img src="logo.png" alt="Logo InkMagination" />
+      <div class="nav-brand-text">
+        <strong>INKMAGINATION</strong>
+        <span>Estudios</span>
+      </div>
+    </a>
+
+    <div class="nav-tabs">
+      <button class="active" data-tab="inicio" onclick="openTab('inicio', this)">Inicio</button>
+      <button data-tab="organigrama" onclick="openTab('organigrama', this)">Organigrama y Puestos</button>
+      <button data-tab="cultura" onclick="openTab('cultura', this)">Cultura y Dirección</button>
+      <button data-tab="servicios" onclick="openTab('servicios', this)">Servicios</button>
+      <button data-tab="finanzas" onclick="openTab('finanzas', this)">Finanzas</button>
+      <button data-tab="contacto" onclick="openTab('contacto', this)">Contacto y Equipo</button>
+    </div>
   </nav>
+
+  <!-- FRANJA SUPERIOR COMPACTA -->
+  <div class="sub-header">
+    <span class="slogan">"Crea, Imagina, Vive" — Desarrollo de Videojuegos y Software</span>
+    <span class="meta">La Paz, B.C.S. | Diciembre de 2026</span>
+  </div>
 
   <main>
     <!-- PESTAÑA 1: INICIO -->
     <section id="inicio" class="tab-content active">
-      <h2>1. Introducción</h2>
+      <div class="hero-box">
+        <h1>Transformamos ideas en experiencias jugables</h1>
+        <p>
+          En <strong>InkMagination Estudios</strong> desarrollamos videojuegos <em>indie</em> originales,
+          software interactivo a la medida y arte digital 2D/3D con pasión por la creatividad y la calidad técnica.
+        </p>
+        <div class="hero-actions">
+          <button class="btn-primary" onclick="goToTab('servicios')">Explorar Servicios</button>
+          <button class="btn-outline" onclick="goToTab('organigrama')">Conocer al Equipo</button>
+        </div>
+      </div>
+
+      <h2>Introducción</h2>
       <div class="card highlight">
         <p>
           El presente proyecto constituye la planeación y estructuración de <strong>InkMagination Estudios</strong>,
@@ -236,7 +462,7 @@
         </p>
       </div>
 
-      <h2>2. Datos Generales de la Empresa</h2>
+      <h2>Datos Generales de la Empresa</h2>
       <div class="grid">
         <div class="card">
           <h3>Identidad y Giro</h3>
@@ -257,18 +483,11 @@
 
       <h2>Distribución de Planta</h2>
       <div class="card">
-        <p>Esquema operativo de las áreas físicas del estudio:</p>
-        <div class="floorplan">
-          <div class="room">🛋️ Sala (Área de descanso)</div>
-          <div class="room">🍽️ Comedor</div>
-          <div class="room" style="border-color: var(--primary); background:#eef2ff;">💻 Oficina (5 estaciones de trabajo + impresora)</div>
-          <div class="room">🍳 Cocina</div>
-          <div class="room">🚻 Baño</div>
-          <div class="room" style="background:#f1f5f9; color:var(--muted);">Área reservada / Pasillo</div>
-        </div>
+        <p>Esquema arquitectónico de las áreas físicas del estudio:</p>
+        <img class="img-full" src="mapa.png" alt="Distribución de Planta" />
       </div>
 
-      <h2>10. Análisis FODA</h2>
+      <h2>Análisis FODA</h2>
       <div class="foda-grid">
         <div class="foda-box foda-f">
           <h3>Fortalezas</h3>
@@ -291,45 +510,55 @@
 
     <!-- PESTAÑA 2: ORGANIGRAMA Y PERFILES -->
     <section id="organigrama" class="tab-content">
-      <h2>4. Estructura del Organigrama</h2>
-      <div class="org-tree">
-        <div class="org-level">
-          <div class="org-node ceo">
-            <strong>Sergio Valle</strong><br>
-            <span class="role">CEO / Director General</span>
-            <p>Administración y Dirección. Controla presupuesto, recursos y estrategia general.</p>
+      <h2>Estructura del Organigrama</h2>
+
+      <!-- CONTENEDOR LADO A LADO: HTML A LA IZQUIERDA, IMAGEN A LA DERECHA -->
+      <div class="org-split">
+        <div class="org-tree">
+          <div class="org-level">
+            <div class="org-node ceo">
+              <strong>Sergio Valle</strong><br>
+              <span class="role">CEO / Director General</span>
+              <p>Administración y Dirección. Controla presupuesto, recursos y estrategia general.</p>
+            </div>
+          </div>
+          <div class="org-level">
+            <div class="org-node">
+              <strong>David Campos</strong><br>
+              <span class="role">Jefe de Desarrollo (Producción)</span>
+              <p>Coordina programadores y artistas con metodologías ágiles (Scrum) y arquitectura técnica.</p>
+            </div>
+            <div class="org-node">
+              <strong>Marco Polo</strong><br>
+              <span class="role">Jefe de Publicidad (Marketing)</span>
+              <p>Diseña campañas, redes sociales, comunidad y posicionamiento de marca.</p>
+            </div>
+          </div>
+          <div class="org-level">
+            <div class="org-node">
+              <strong>Santiago Ortega</strong><br>
+              <span class="role">Programador</span>
+              <p>Código C# en Unity / Visual Studio, mecánicas, física y depuración.</p>
+            </div>
+            <div class="org-node">
+              <strong>Jorge Lucero</strong><br>
+              <span class="role">Artista Visual / Diseñador Gráfico</span>
+              <p>Arte 2D/3D, animaciones, UI/UX en Photoshop / Suite Adobe y tableta Wacom.</p>
+            </div>
           </div>
         </div>
-        <div class="org-level">
-          <div class="org-node">
-            <strong>David Campos</strong><br>
-            <span class="role">Jefe de Desarrollo (Producción)</span>
-            <p>Coordina programadores y artistas con metodologías ágiles (Scrum) y arquitectura técnica.</p>
-          </div>
-          <div class="org-node">
-            <strong>Marco Polo</strong><br>
-            <span class="role">Jefe de Publicidad (Marketing)</span>
-            <p>Diseña campañas, redes sociales, comunidad y posicionamiento de marca.</p>
-          </div>
-        </div>
-        <div class="org-level">
-          <div class="org-node">
-            <strong>Santiago Ortega</strong><br>
-            <span class="role">Programador</span>
-            <p>Código C# en Unity / Visual Studio, mecánicas, física y depuración.</p>
-          </div>
-          <div class="org-node">
-            <strong>Jorge Lucero</strong><br>
-            <span class="role">Artista Visual / Diseñador Gráfico</span>
-            <p>Arte 2D/3D, animaciones, UI/UX en Photoshop / Suite Adobe y tableta Wacom.</p>
-          </div>
+
+        <div class="org-image-card">
+          <h3>Diagrama Gráfico Oficial</h3>
+          <p style="font-size:0.85rem; color:var(--muted);">Representación visual de jerarquía y funciones</p>
+          <img src="organigrama.png" alt="Diagrama del Organigrama de InkMagination Estudios" />
         </div>
       </div>
 
-      <h2>5. Perfil de Puestos</h2>
+      <h2>Perfil de Puestos</h2>
       <div class="grid">
         <div class="card highlight">
-          <h3>5.1 CEO / Director General (Sergio Valle)</h3>
+          <h3>CEO / Director General (Sergio Valle)</h3>
           <p><strong>Departamento:</strong> Administración y Dirección | <strong>Supervisa a:</strong> Jefe de Desarrollo y Jefe de Publicidad</p>
           <p><strong>Objetivo:</strong> Garantizar la rentabilidad, viabilidad financiera, cumplimiento legal y alineación estratégica.</p>
           <ul>
@@ -340,7 +569,7 @@
         </div>
 
         <div class="card highlight">
-          <h3>5.2 Jefe de Desarrollo (David Campos)</h3>
+          <h3>Jefe de Desarrollo (David Campos)</h3>
           <p><strong>Departamento:</strong> Producción | <strong>Reporta a:</strong> CEO</p>
           <p><strong>Objetivo:</strong> Planificar, coordinar y supervisar la ejecución técnica y artística de los videojuegos.</p>
           <ul>
@@ -351,7 +580,7 @@
         </div>
 
         <div class="card highlight">
-          <h3>5.3 Programador (Santiago Ortega)</h3>
+          <h3>Programador (Santiago Ortega)</h3>
           <p><strong>Departamento:</strong> Producción / Desarrollo | <strong>Reporta a:</strong> Jefe de Desarrollo</p>
           <p><strong>Objetivo:</strong> Programar mecánicas de juego, lógica del sistema, IA e integración en el motor.</p>
           <ul>
@@ -362,7 +591,7 @@
         </div>
 
         <div class="card highlight">
-          <h3>5.4 Artista Visual / Diseñador Gráfico (Jorge Lucero)</h3>
+          <h3>Artista Visual / Diseñador Gráfico (Jorge Lucero)</h3>
           <p><strong>Departamento:</strong> Producción / Arte y Diseño | <strong>Reporta a:</strong> Jefe de Desarrollo</p>
           <p><strong>Objetivo:</strong> Crear el universo visual: arte conceptual, sprites, modelado 3D, texturas e interfaz.</p>
           <ul>
@@ -373,7 +602,7 @@
         </div>
 
         <div class="card highlight">
-          <h3>5.5 Jefe de Publicidad (Marco Polo)</h3>
+          <h3>Jefe de Publicidad (Marco Polo)</h3>
           <p><strong>Departamento:</strong> Marketing | <strong>Reporta a:</strong> CEO</p>
           <p><strong>Objetivo:</strong> Posicionar la marca InkMagination Estudios y gestionar la comunidad de jugadores.</p>
           <ul>
@@ -387,7 +616,7 @@
 
     <!-- PESTAÑA 3: CULTURA Y DIRECCIÓN -->
     <section id="cultura" class="tab-content">
-      <h2>6. Cultura Organizacional</h2>
+      <h2>Cultura Organizacional</h2>
       <div class="grid">
         <div class="card accent">
           <h3>Misión</h3>
@@ -420,7 +649,7 @@
         </div>
       </div>
 
-      <h2>7. Proceso de Toma de Decisiones</h2>
+      <h2>Proceso de Toma de Decisiones</h2>
       <div class="card">
         <ol>
           <li><strong>Identificar el problema o necesidad:</strong> Detectar situaciones como un retraso en el desarrollo.</li>
@@ -432,10 +661,10 @@
         </ol>
       </div>
 
-      <h2>11 y 12. Contratación e Inducción</h2>
+      <h2>Contratación e Inducción</h2>
       <div class="grid">
         <div class="card">
-          <h3>11. Proceso de Contratación (Todos los puestos)</h3>
+          <h3>Proceso de Contratación (Todos los puestos)</h3>
           <ol>
             <li><strong>Detección de necesidad:</strong> Validar perfil de puesto y presupuesto disponible.</li>
             <li><strong>Reclutamiento:</strong> Difusión en comunidades <em>indie</em>, universidades y redes afines.</li>
@@ -446,7 +675,7 @@
           </ol>
         </div>
         <div class="card">
-          <h3>12. Programa de Inducción</h3>
+          <h3>Programa de Inducción</h3>
           <ul>
             <li><strong>Inducción general / cultural:</strong> Historia, lema, misión, visión, valores, filosofía creativa y normas de convivencia.</li>
             <li><strong>Inducción al puesto y entorno técnico:</strong> Entrega de equipo y cuentas (Unity, Visual Studio, Adobe CC, GitHub, Figma) y estándares de calidad.</li>
@@ -455,18 +684,18 @@
         </div>
       </div>
 
-      <h2>13, 14 y 15. Comunicación, Motivación y Liderazgo</h2>
+      <h2>Comunicación, Motivación y Liderazgo</h2>
       <div class="grid">
         <div class="card">
-          <h3>13. Tipo de Comunicación</h3>
+          <h3>Tipo de Comunicación</h3>
           <p>Abierta, ágil y multidireccional. Combina flujo <strong>horizontal</strong> (programación, arte y publicidad) y <strong>vertical</strong> (CEO, jefes y colaboradores), apoyándose en cronogramas, GitHub y Figma, además de comunicación informal cotidiana para impulsar la confianza creativa.</p>
         </div>
         <div class="card">
-          <h3>14. Tipo de Motivación</h3>
+          <h3>Tipo de Motivación</h3>
           <p>Prioriza la <strong>motivación intrínseca</strong> (Maslow y Herzberg) dando libertad para proponer ideas, sentir propios los proyectos y experimentar con prototipos. Se refuerza con <strong>incentivos externos</strong>: reconocimiento oportuno, cargas de trabajo equilibradas y bonos por metas.</p>
         </div>
         <div class="card">
-          <h3>15. Cualidades del Líder</h3>
+          <h3>Cualidades del Líder</h3>
           <ul>
             <li><strong>Apoyo a la creatividad:</strong> Confianza para proponer sin miedo al error.</li>
             <li><strong>Escucha y empatía:</strong> Comprender a perfiles técnicos y artísticos.</li>
@@ -478,9 +707,96 @@
       </div>
     </section>
 
-    <!-- PESTAÑA 4: FINANZAS Y SERVICIOS -->
+    <!-- PESTAÑA 4: SERVICIOS (EN CARDS VERTICALES) -->
+    <section id="servicios" class="tab-content">
+      <h2>Cartera de Servicios</h2>
+      <p style="color:var(--muted); margin-bottom:1rem;">
+        Soluciones creativas y tecnológicas adaptadas a clientes comerciales, estudios independientes y jugadores.
+      </p>
+
+      <div class="services-grid">
+        <!-- Card 1 -->
+        <div class="service-card">
+          <div>
+            <div class="service-icon">🕹️</div>
+            <span class="service-tag">A Medida</span>
+            <h3>Videojuegos 2D</h3>
+            <p>Diseño y programación completa de juegos 2D (plataformas, RPG, arcade o móviles) adaptados a tu idea.</p>
+          </div>
+          <div class="service-meta">
+            <div class="service-price">$45,000 – $85,000 MXN</div>
+            <div class="service-time">⏱️ Entrega estimada: 3 a 6 semanas</div>
+            <button class="btn-service" onclick="goToTab('contacto')">Solicitar cotización</button>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="service-card featured">
+          <div>
+            <div class="service-icon">🧊</div>
+            <span class="service-tag" style="color:#b45309;">Más Completo</span>
+            <h3>Videojuegos 3D Básicos</h3>
+            <p>Experiencias y juegos 3D de baja o mediana complejidad, entornos estilizados, mecánicas y físicas optimizadas.</p>
+          </div>
+          <div class="service-meta">
+            <div class="service-price">$85,000 – $180,000 MXN</div>
+            <div class="service-time">⏱️ Entrega estimada: 2 a 4 meses</div>
+            <button class="btn-service" onclick="goToTab('contacto')">Solicitar cotización</button>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="service-card">
+          <div>
+            <div class="service-icon">💻</div>
+            <span class="service-tag">Ingeniería</span>
+            <h3>Software en General</h3>
+            <p>Aplicaciones interactivas, sistemas a la medida, módulos en C#, plugins y optimización de código.</p>
+          </div>
+          <div class="service-meta">
+            <div class="service-price">$25,000 – $38,000 MXN</div>
+            <div class="service-time">⏱️ Entrega estimada: 1 a 3 semanas</div>
+            <button class="btn-service" onclick="goToTab('contacto')">Solicitar cotización</button>
+          </div>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="service-card">
+          <div>
+            <div class="service-icon">🎨</div>
+            <span class="service-tag">Arte Digital</span>
+            <h3>Gráficos y Arte 2D</h3>
+            <p>Creación de sprites 2D, ilustración de personajes, escenarios, arte conceptual e interfaz de usuario (UI/UX).</p>
+          </div>
+          <div class="service-meta">
+            <div class="service-price">$5,000 – $18,000 MXN</div>
+            <div class="service-time">⏱️ Entrega estimada: 1 a 2 semanas</div>
+            <button class="btn-service" onclick="goToTab('contacto')">Solicitar cotización</button>
+          </div>
+        </div>
+
+        <!-- Card 5 -->
+		<!--
+        <div class="service-card">
+          <div>
+            <div class="service-icon">🚀</div>
+            <span class="service-tag">Propiedad Intelectual</span>
+            <h3>Títulos Propios (Indie IP)</h3>
+            <p>Creación, comercialización y publicación de nuestros propios videojuegos para Steam, Google Play y consolas.</p>
+          </div>
+          <div class="service-meta">
+            <div class="service-price">Venta directa / Monetización</div>
+            <div class="service-time">⏱️ Ciclo de desarrollo: 6 a 12 meses</div>
+            <button class="btn-service" onclick="goToTab('contacto')">Conocer proyectos</button>
+          </div>
+        </div>
+		-->
+      </div>
+    </section>
+
+    <!-- PESTAÑA 5: FINANZAS -->
     <section id="finanzas" class="tab-content">
-      <h2>3.1 Inversión Inicial (Gastos de Una Sola Vez)</h2>
+      <h2>Inversión Inicial (Gastos de Una Sola Vez)</h2>
       <div class="table-wrap">
         <table>
           <thead>
@@ -507,7 +823,7 @@
         </table>
       </div>
 
-      <h2>3.2 Gastos Fijos Mensuales</h2>
+      <h2>Gastos Fijos Mensuales</h2>
       <div class="table-wrap">
         <table>
           <thead>
@@ -536,79 +852,41 @@
           </tbody>
         </table>
       </div>
-
-      <h2>8. Cartera de Servicios</h2>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Servicio / Producto</th>
-              <th>Descripción</th>
-              <th>Tarifa Estimada (MXN)</th>
-              <th>Tiempo Estimado</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>Desarrollo de Videojuegos 2D A Medida</strong></td>
-              <td>Diseño y programación completa de juegos 2D (plataformas, RPG, arcade, móviles).</td>
-              <td>$45,000 - $85,000</td>
-              <td>3 a 6 semanas</td>
-            </tr>
-            <tr>
-              <td><strong>Desarrollo de Videojuegos 3D Básicos</strong></td>
-              <td>Juegos y experiencias 3D de baja/mediana complejidad, entornos estilizados y físicas optimizadas.</td>
-              <td>$85,000 - $180,000</td>
-              <td>2 a 4 meses</td>
-            </tr>
-            <tr>
-              <td><strong>Desarrollo de Software en General</strong></td>
-              <td>Aplicaciones interactivas, sistemas a la medida, módulos en C#, plugins y optimización.</td>
-              <td>$25,000 - $38,000</td>
-              <td>1 a 3 semanas</td>
-            </tr>
-            <tr>
-              <td><strong>Gráficos y Arte 2D para Videojuegos</strong></td>
-              <td>Sprites 2D, ilustración de personajes, escenarios, arte conceptual e interfaz (UI/UX).</td>
-              <td>$5,000 - $18,000</td>
-              <td>1 a 2 semanas</td>
-            </tr>
-            <tr>
-              <td><strong>Desarrollo de Títulos Propios (Indie IP)</strong></td>
-              <td>Creación y publicación de videojuegos independientes para Steam, Google Play y consolas.</td>
-              <td>Venta directa / Monetización</td>
-              <td>6 a 12 meses</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
     </section>
 
-    <!-- PESTAÑA 5: CONTACTO Y EQUIPO -->
+    <!-- PESTAÑA 6: CONTACTO Y EQUIPO -->
     <section id="contacto" class="tab-content">
-      <h2>9. Hoja Membretada Oficial y Contacto</h2>
-      <div class="letterhead">
-        <h3>InkMagination Estudios</h3>
-        <p class="slogan" style="color:var(--primary-dark);">"Crea, Imagina, Vive"</p>
-        <p style="margin-top:0.8rem;"><strong>Fecha de constitución académica:</strong> 23 de octubre de 2026</p>
-        <p><strong>Dirección:</strong> Priv. Sur 64, La Paz, Baja California Sur, México</p>
-        <p><strong>Correo:</strong> inkmaginationcliente@gmail.com</p>
-        <p><strong>Sitio Web:</strong> inkmagination.com</p>
-        <p><strong>Teléfono:</strong> +52 555 555 5555</p>
+      <h2>Contacto y Hoja Membretada Oficial</h2>
+      <div class="grid">
+        <div class="letterhead">
+          <h3>InkMagination Estudios</h3>
+          <p class="slogan" style="color:var(--primary-dark); font-weight:600;">"Crea, Imagina, Vive"</p>
+          <p style="margin-top:0.75rem;"><strong>Dirección:</strong> Priv. Sur 64, La Paz, Baja California Sur, México</p>
+          <p><strong>Correo:</strong> inkmaginationcliente@gmail.com</p>
+          <p><strong>Sitio Web:</strong> inkmagination.github.io/inkmagination-estudios/</p>
+          <p><strong>Teléfono:</strong> +52 555 555 5555</p>
+          <img class="img-full" src="hoja_membretada.png" alt="Hoja membretada" />
+        </div>
+
+        <div class="card">
+          <h3>Envíanos un mensaje</h3>
+          <p style="font-size:0.9rem; color:var(--muted);">¿Tienes una idea de videojuego o necesitas arte digital? Escríbenos.</p>
+          <form class="contact-form" onsubmit="event.preventDefault(); alert('¡Gracias por contactar a InkMagination Estudios! Nos pondremos en contacto contigo pronto.'); this.reset();">
+            <input type="text" placeholder="Tu nombre o empresa" required />
+            <input type="email" placeholder="Correo electrónico" required />
+            <select>
+              <option>Desarrollo de Videojuego 2D</option>
+              <option>Desarrollo de Videojuego 3D</option>
+              <option>Software a la Medida</option>
+              <option>Gráficos y Arte 2D</option>
+            </select>
+            <textarea rows="4" placeholder="Cuéntanos brevemente sobre tu proyecto..." required></textarea>
+            <button type="submit" class="btn-service" style="background:var(--primary); color:#fff;">Enviar solicitud</button>
+          </form>
+        </div>
       </div>
 
-      <h2>Integrantes del Proyecto (PIA)</h2>
-      <div class="card">
-        <p><strong>Institución:</strong> Tecnológico Nacional de México — Instituto Tecnológico de La Paz</p>
-        <p><strong>Materia:</strong> Taller de Administración | <strong>Docente:</strong> Isela Margarita Robles Arias</p>
-        <ul>
-          <li><strong>Jorge Israel Lucero Pérez</strong> — No. Control: 26310505</li>
-          <li><strong>Sergio Fernando Valle Montaño</strong> — No. Control: 26310480</li>
-          <li><strong>David Emanuel Campos Guerrero</strong> — No. Control: 26310478</li>
-        </ul>
-      </div>
-
-      <h2>16. Conclusión</h2>
+      <h2>Conclusión</h2>
       <div class="card highlight">
         <p>
           La elaboración de este PIA permite comprender cómo se administran las empresas en sus inicios,
@@ -617,20 +895,34 @@
           sienta las bases para posicionar a InkMagination Estudios como una empresa independiente y profesional.
         </p>
       </div>
+
+      <h2>Integrantes del Proyecto</h2>
+      <div class="card">
+        <ul>
+          <li><strong>Jorge Israel Lucero Pérez</strong> — No. Control: 26310505</li>
+          <li><strong>Sergio Fernando Valle Montaño</strong> — No. Control: 26310480</li>
+          <li><strong>David Emanuel Campos Guerrero</strong> — No. Control: 26310478</li>
+        </ul>
+      </div>
     </section>
   </main>
 
   <footer>
-    InkMagination Estudios © 2026 — Proyecto Integrador de Aprendizaje (TecNM Campus La Paz)
+    InkMagination Estudios © 2026
   </footer>
 
   <script>
     function openTab(tabId, btn) {
       document.querySelectorAll('.tab-content').forEach(sec => sec.classList.remove('active'));
-      document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.nav-tabs button').forEach(b => b.classList.remove('active'));
       document.getElementById(tabId).classList.add('active');
-      btn.classList.add('active');
+      if (btn) btn.classList.add('active');
       window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function goToTab(tabId) {
+      const btn = document.querySelector(`.nav-tabs button[data-tab="${tabId}"]`);
+      openTab(tabId, btn);
     }
   </script>
 </body>
