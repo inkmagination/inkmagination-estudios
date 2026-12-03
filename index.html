@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>InkMagination Estudios | Crea, Imagina, Vive</title>
+  <style>
+    :root {
+      --primary: #3b49df;
+      --primary-dark: #2530a8;
+      --accent: #f59e0b;
+      --accent-red: #ef4444;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* Header & Navegación */
+    header {
+      background: linear-gradient(135deg, #1e1b4b 0%, var(--primary) 100%);
+      color: #fff;
+      padding: 2rem 1.5rem 1.5rem;
+      text-align: center;
+      border-bottom: 5px solid #fde047;
+    }
+    header h1 { font-size: 2.2rem; letter-spacing: 1px; margin-bottom: 0.3rem; }
+    header .slogan { font-style: italic; color: #fde047; font-size: 1.15rem; font-weight: 600; }
+    header .meta { font-size: 0.85rem; color: #cbd5e1; margin-top: 0.6rem; }
+
+    nav {
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      padding: 0.75rem 1rem;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+    }
+    nav button {
+      background: transparent;
+      border: 1px solid transparent;
+      padding: 0.55rem 1.1rem;
+      border-radius: 999px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.2s;
+      font-size: 0.95rem;
+    }
+    nav button:hover { color: var(--primary); background: #eef2ff; }
+    nav button.active {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    /* Contenedor y Secciones */
+    main { max-width: 1100px; margin: 2rem auto; padding: 0 1.25rem 3rem; }
+    .tab-content { display: none; animation: fadeIn 0.25s ease; }
+    .tab-content.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+    h2 {
+      font-size: 1.65rem;
+      color: var(--primary-dark);
+      margin: 1.75rem 0 1rem;
+      padding-bottom: 0.4rem;
+      border-bottom: 2px solid #e0e7ff;
+    }
+    h3 { font-size: 1.15rem; color: var(--text); margin-bottom: 0.5rem; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 1.5rem;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.4rem;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+    }
+    .card.highlight { border-left: 5px solid var(--primary); }
+    .card.accent { border-left: 5px solid var(--accent); }
+
+    ul, ol { padding-left: 1.3rem; margin-top: 0.5rem; }
+    li { margin-bottom: 0.4rem; }
+
+    /* Organigrama visual en CSS */
+    .org-tree {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.5rem;
+      margin: 1.5rem 0 2rem;
+    }
+    .org-level {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1.25rem;
+      width: 100%;
+    }
+    .org-node {
+      background: #fff;
+      border: 2px solid var(--primary);
+      border-radius: 12px;
+      padding: 1rem 1.25rem;
+      text-align: center;
+      min-width: 220px;
+      max-width: 300px;
+      box-shadow: 0 4px 10px rgba(59, 73, 223, 0.08);
+    }
+    .org-node.ceo { background: #eef2ff; border-width: 3px; }
+    .org-node .role {
+      display: inline-block;
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.75rem;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      margin-top: 0.3rem;
+      font-weight: 600;
+    }
+    .org-node p { font-size: 0.85rem; color: var(--muted); margin-top: 0.6rem; }
+
+    /* Tablas */
+    .table-wrap { overflow-x: auto; margin-bottom: 1.5rem; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #fff;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    th, td { padding: 0.8rem 1rem; text-align: left; border-bottom: 1px solid var(--border); }
+    th { background: #eef2ff; color: var(--primary-dark); font-weight: 700; }
+    tr.total-row { background: #f1f5f9; font-weight: 700; }
+
+    /* FODA Grid */
+    .foda-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1rem;
+    }
+    .foda-box { padding: 1.2rem; border-radius: 10px; border: 1px solid var(--border); background: #fff; }
+    .foda-f { border-top: 4px solid #16a34a; }
+    .foda-o { border-top: 4px solid #2563eb; }
+    .foda-d { border-top: 4px solid #f59e0b; }
+    .foda-a { border-top: 4px solid #dc2626; }
+
+    /* Plano de oficina */
+    .floorplan {
+      display: grid;
+      grid-template-columns: 2fr 1.5fr 1.5fr;
+      gap: 0.75rem;
+      background: #e2e8f0;
+      padding: 1rem;
+      border-radius: 12px;
+      margin-top: 1rem;
+    }
+    .room {
+      background: #fff;
+      border: 2px dashed #94a3b8;
+      border-radius: 8px;
+      padding: 1.2rem;
+      text-align: center;
+      font-weight: 600;
+    }
+
+    /* Hoja membretada y Contacto */
+    .letterhead {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-top: 10px solid var(--primary);
+      border-bottom: 10px solid #fde047;
+      padding: 2rem;
+      border-radius: 8px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.5rem;
+      background: #1e293b;
+      color: #cbd5e1;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>INKMAGINATION ESTUDIOS</h1>
+	<img src="logo.png" alt="Logo InkMagination" style="max-width:180px;">
+    <div class="slogan">"Crea, Imagina, Vive"</div>
+    <div class="meta">
+      TecNM - Instituto Tecnológico de La Paz | Taller de Administración | 23 de octubre de 2026
+    </div>
+  </header>
+
+  <nav>
+    <button class="active" onclick="openTab('inicio', this)">Inicio</button>
+    <button onclick="openTab('organigrama', this)">Organigrama y Puestos</button>
+    <button onclick="openTab('cultura', this)">Cultura y Dirección</button>
+    <button onclick="openTab('finanzas', this)">Finanzas y Servicios</button>
+    <button onclick="openTab('contacto', this)">Contacto y Equipo</button>
+  </nav>
+
+  <main>
+    <!-- PESTAÑA 1: INICIO -->
+    <section id="inicio" class="tab-content active">
+      <h2>1. Introducción</h2>
+      <div class="card highlight">
+        <p>
+          El presente proyecto constituye la planeación y estructuración de <strong>InkMagination Estudios</strong>,
+          una empresa enfocada en el desarrollo de videojuegos tanto estilo <em>indie</em> como por encargo.
+          Aquí se integran los costos de operación, la estructura jerárquica, la distribución del espacio operativo,
+          las bases de nuestra cultura organizacional y los procesos de dirección y talento humano.
+        </p>
+      </div>
+
+      <h2>2. Datos Generales de la Empresa</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Identidad y Giro</h3>
+          <ul>
+            <li><strong>Nombre Oficial:</strong> InkMagination Estudios</li>
+            <li><strong>Slogan / Lema:</strong> Crea, Imagina, Vive</li>
+            <li><strong>Giro Comercial:</strong> Desarrollo de videojuegos y servicios de software interactivo, modelado 3D e ilustración.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Operación y Sede</h3>
+          <ul>
+            <li><strong>Tamaño de Empresa:</strong> Microempresa (5 empleados).</li>
+            <li><strong>Ubicación / Domicilio:</strong> Oficina en la parte trasera de la casa de David Campos, Priv. Sur 64, La Paz, B.C.S.</li>
+          </ul>
+        </div>
+      </div>
+
+      <h2>Distribución de Planta</h2>
+      <div class="card">
+        <p>Esquema operativo de las áreas físicas del estudio:</p>
+        <div class="floorplan">
+          <div class="room">🛋️ Sala (Área de descanso)</div>
+          <div class="room">🍽️ Comedor</div>
+          <div class="room" style="border-color: var(--primary); background:#eef2ff;">💻 Oficina (5 estaciones de trabajo + impresora)</div>
+          <div class="room">🍳 Cocina</div>
+          <div class="room">🚻 Baño</div>
+          <div class="room" style="background:#f1f5f9; color:var(--muted);">Área reservada / Pasillo</div>
+        </div>
+      </div>
+
+      <h2>10. Análisis FODA</h2>
+      <div class="foda-grid">
+        <div class="foda-box foda-f">
+          <h3>Fortalezas</h3>
+          <p style="color:var(--muted); font-size:0.95rem;">(Agrega aquí las fortalezas de tu documento FODA, ej. equipo multidisciplinario joven, costo de renta $0, enfoque creativo).</p>
+        </div>
+        <div class="foda-box foda-o">
+          <h3>Oportunidades</h3>
+          <p style="color:var(--muted); font-size:0.95rem;">(Agrega aquí las oportunidades, ej. crecimiento del mercado indie, demanda de software y arte 2D/3D por encargo).</p>
+        </div>
+        <div class="foda-box foda-d">
+          <h3>Debilidades</h3>
+          <p style="color:var(--muted); font-size:0.95rem;">(Agrega aquí las debilidades, ej. equipo reducido de 5 personas, marca nueva en el mercado).</p>
+        </div>
+        <div class="foda-box foda-a">
+          <h3>Amenazas</h3>
+          <p style="color:var(--muted); font-size:0.95rem;">(Agrega aquí las amenazas, ej. alta competencia en plataformas digitales, cambios tecnológicos rápidos).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PESTAÑA 2: ORGANIGRAMA Y PERFILES -->
+    <section id="organigrama" class="tab-content">
+      <h2>4. Estructura del Organigrama</h2>
+      <div class="org-tree">
+        <div class="org-level">
+          <div class="org-node ceo">
+            <strong>Sergio Valle</strong><br>
+            <span class="role">CEO / Director General</span>
+            <p>Administración y Dirección. Controla presupuesto, recursos y estrategia general.</p>
+          </div>
+        </div>
+        <div class="org-level">
+          <div class="org-node">
+            <strong>David Campos</strong><br>
+            <span class="role">Jefe de Desarrollo (Producción)</span>
+            <p>Coordina programadores y artistas con metodologías ágiles (Scrum) y arquitectura técnica.</p>
+          </div>
+          <div class="org-node">
+            <strong>Marco Polo</strong><br>
+            <span class="role">Jefe de Publicidad (Marketing)</span>
+            <p>Diseña campañas, redes sociales, comunidad y posicionamiento de marca.</p>
+          </div>
+        </div>
+        <div class="org-level">
+          <div class="org-node">
+            <strong>Santiago Ortega</strong><br>
+            <span class="role">Programador</span>
+            <p>Código C# en Unity / Visual Studio, mecánicas, física y depuración.</p>
+          </div>
+          <div class="org-node">
+            <strong>Jorge Lucero</strong><br>
+            <span class="role">Artista Visual / Diseñador Gráfico</span>
+            <p>Arte 2D/3D, animaciones, UI/UX en Photoshop / Suite Adobe y tableta Wacom.</p>
+          </div>
+        </div>
+      </div>
+
+      <h2>5. Perfil de Puestos</h2>
+      <div class="grid">
+        <div class="card highlight">
+          <h3>5.1 CEO / Director General (Sergio Valle)</h3>
+          <p><strong>Departamento:</strong> Administración y Dirección | <strong>Supervisa a:</strong> Jefe de Desarrollo y Jefe de Publicidad</p>
+          <p><strong>Objetivo:</strong> Garantizar la rentabilidad, viabilidad financiera, cumplimiento legal y alineación estratégica.</p>
+          <ul>
+            <li>Controlar presupuesto global y gestionar capital humano.</li>
+            <li>Representar legalmente al estudio y evaluar contratos.</li>
+            <li><strong>Perfil:</strong> Lic. en Administración o afín (+2 años exp.), finanzas, negociación y liderazgo transformacional.</li>
+          </ul>
+        </div>
+
+        <div class="card highlight">
+          <h3>5.2 Jefe de Desarrollo (David Campos)</h3>
+          <p><strong>Departamento:</strong> Producción | <strong>Reporta a:</strong> CEO</p>
+          <p><strong>Objetivo:</strong> Planificar, coordinar y supervisar la ejecución técnica y artística de los videojuegos.</p>
+          <ul>
+            <li>Establecer arquitectura técnica e integración arte-código bajo Scrum/Kanban.</li>
+            <li>Monitorear <em>milestones</em> y asegurar optimización.</li>
+            <li><strong>Perfil:</strong> Ing. en Desarrollo de Software/Videojuegos (+2 años exp.), Unity/Unreal y gestión ágil.</li>
+          </ul>
+        </div>
+
+        <div class="card highlight">
+          <h3>5.3 Programador (Santiago Ortega)</h3>
+          <p><strong>Departamento:</strong> Producción / Desarrollo | <strong>Reporta a:</strong> Jefe de Desarrollo</p>
+          <p><strong>Objetivo:</strong> Programar mecánicas de juego, lógica del sistema, IA e integración en el motor.</p>
+          <ul>
+            <li>Escribir código C# limpio y modular en Unity / Visual Studio.</li>
+            <li>Depuración (<em>debugging</em>) y control de versiones en GitHub.</li>
+            <li><strong>Perfil:</strong> Ing. en Sistemas o afín (+1 año exp.), C#, Unity, matemáticas para videojuegos.</li>
+          </ul>
+        </div>
+
+        <div class="card highlight">
+          <h3>5.4 Artista Visual / Diseñador Gráfico (Jorge Lucero)</h3>
+          <p><strong>Departamento:</strong> Producción / Arte y Diseño | <strong>Reporta a:</strong> Jefe de Desarrollo</p>
+          <p><strong>Objetivo:</strong> Crear el universo visual: arte conceptual, sprites, modelado 3D, texturas e interfaz.</p>
+          <ul>
+            <li>Diseñar personajes, escenarios y UI/UX con Adobe Creative Cloud y Wacom.</li>
+            <li>Exportar e integrar assets correctamente en Unity.</li>
+            <li><strong>Perfil:</strong> Lic. en Diseño Gráfico/Arte Digital (+1 año exp.), teoría del color y adaptabilidad visual.</li>
+          </ul>
+        </div>
+
+        <div class="card highlight">
+          <h3>5.5 Jefe de Publicidad (Marco Polo)</h3>
+          <p><strong>Departamento:</strong> Marketing | <strong>Reporta a:</strong> CEO</p>
+          <p><strong>Objetivo:</strong> Posicionar la marca InkMagination Estudios y gestionar la comunidad de jugadores.</p>
+          <ul>
+            <li>Ejecutar marketing digital, lanzamientos, trailers, Discord y presencia en Steam.</li>
+            <li>Analizar tendencias de mercado y retroalimentación.</li>
+            <li><strong>Perfil:</strong> Lic. en Mercadotecnia/Comunicación (+1 año exp.), SEO/SEM, Social Media y empatía gamer.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- PESTAÑA 3: CULTURA Y DIRECCIÓN -->
+    <section id="cultura" class="tab-content">
+      <h2>6. Cultura Organizacional</h2>
+      <div class="grid">
+        <div class="card accent">
+          <h3>Misión</h3>
+          <p>Desarrollar videojuegos y ofrecer servicios de desarrollo de software que respondan a las necesidades de los clientes y proporcionen experiencias atractivas, innovadoras y funcionales a los usuarios.</p>
+        </div>
+        <div class="card accent">
+          <h3>Visión</h3>
+          <p>Expandirnos y crecer dentro de la industria, con el propósito de consolidarnos como una empresa reconocida por la creatividad y la calidad de nuestros videojuegos y soluciones de software.</p>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <h3>Valores Corporativos</h3>
+          <ol>
+            <li><strong>Creatividad:</strong> Buscar ideas originales para desarrollar productos innovadores.</li>
+            <li><strong>Responsabilidad:</strong> Cumplir objetivos y cuidar la calidad de los productos.</li>
+            <li><strong>Trabajo en equipo:</strong> Fomentar comunicación y colaboración.</li>
+            <li><strong>Compromiso:</strong> Dedicar recursos y esfuerzos para cumplir metas.</li>
+            <li><strong>Honestidad:</strong> Actuar con transparencia en los procesos de desarrollo.</li>
+          </ol>
+        </div>
+        <div class="card">
+          <h3>Filosofía y Elementos</h3>
+          <p><strong>Filosofía:</strong> Lo más importante es el arte y la creatividad para crear experiencias de alto valor, promoviendo la mejora continua y la imaginación.</p>
+          <ul>
+            <li><strong>Tangibles:</strong> Computadoras, monitores, escritorios, sillas, contratos y documentos.</li>
+            <li><strong>Intangibles:</strong> Logo, ilustraciones, personajes, videojuegos, modelos y conocimiento.</li>
+          </ul>
+        </div>
+      </div>
+
+      <h2>7. Proceso de Toma de Decisiones</h2>
+      <div class="card">
+        <ol>
+          <li><strong>Identificar el problema o necesidad:</strong> Detectar situaciones como un retraso en el desarrollo.</li>
+          <li><strong>Recopilar información:</strong> Reunir datos sobre recursos, presupuesto, tiempo y necesidades del cliente.</li>
+          <li><strong>Evaluar alternativas:</strong> Comparar ventajas, desventajas, costos, riesgos y beneficios.</li>
+          <li><strong>Elegir la mejor opción:</strong> Seleccionar la alternativa viable económica, técnica y operativamente.</li>
+          <li><strong>Implementar la opción:</strong> Asignar tareas, recursos y plazos para su ejecución.</li>
+          <li><strong>Evaluar resultados:</strong> Verificar si se resolvió el problema y realizar ajustes si es necesario.</li>
+        </ol>
+      </div>
+
+      <h2>11 y 12. Contratación e Inducción</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>11. Proceso de Contratación (Todos los puestos)</h3>
+          <ol>
+            <li><strong>Detección de necesidad:</strong> Validar perfil de puesto y presupuesto disponible.</li>
+            <li><strong>Reclutamiento:</strong> Difusión en comunidades <em>indie</em>, universidades y redes afines.</li>
+            <li><strong>Revisión de CV y portafolio:</strong> Evaluar experiencia, repositorios, demos o campañas.</li>
+            <li><strong>Prueba práctica o reto creativo:</strong> Ejercicio breve acorde al puesto (lógica C#, arte conceptual o estrategia).</li>
+            <li><strong>Entrevista de afinidad cultural y técnica:</strong> Evaluación con líder de área y CEO.</li>
+            <li><strong>Oferta y formalización:</strong> Firma de contrato, asignación de estación y plan de inducción.</li>
+          </ol>
+        </div>
+        <div class="card">
+          <h3>12. Programa de Inducción</h3>
+          <ul>
+            <li><strong>Inducción general / cultural:</strong> Historia, lema, misión, visión, valores, filosofía creativa y normas de convivencia.</li>
+            <li><strong>Inducción al puesto y entorno técnico:</strong> Entrega de equipo y cuentas (Unity, Visual Studio, Adobe CC, GitHub, Figma) y estándares de calidad.</li>
+            <li><strong>Acompañamiento:</strong> Asignación de un guía durante las primeras semanas, reuniones de seguimiento y un micro-reto inicial de bajo riesgo.</li>
+          </ul>
+        </div>
+      </div>
+
+      <h2>13, 14 y 15. Comunicación, Motivación y Liderazgo</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>13. Tipo de Comunicación</h3>
+          <p>Abierta, ágil y multidireccional. Combina flujo <strong>horizontal</strong> (programación, arte y publicidad) y <strong>vertical</strong> (CEO, jefes y colaboradores), apoyándose en cronogramas, GitHub y Figma, además de comunicación informal cotidiana para impulsar la confianza creativa.</p>
+        </div>
+        <div class="card">
+          <h3>14. Tipo de Motivación</h3>
+          <p>Prioriza la <strong>motivación intrínseca</strong> (Maslow y Herzberg) dando libertad para proponer ideas, sentir propios los proyectos y experimentar con prototipos. Se refuerza con <strong>incentivos externos</strong>: reconocimiento oportuno, cargas de trabajo equilibradas y bonos por metas.</p>
+        </div>
+        <div class="card">
+          <h3>15. Cualidades del Líder</h3>
+          <ul>
+            <li><strong>Apoyo a la creatividad:</strong> Confianza para proponer sin miedo al error.</li>
+            <li><strong>Escucha y empatía:</strong> Comprender a perfiles técnicos y artísticos.</li>
+            <li><strong>Visión clara:</strong> Alinear creatividad con entregas y presupuesto.</li>
+            <li><strong>Confianza para delegar:</strong> Dar autonomía sin microcontrol.</li>
+            <li><strong>Control emocional:</strong> Calma y respeto bajo presión.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- PESTAÑA 4: FINANZAS Y SERVICIOS -->
+    <section id="finanzas" class="tab-content">
+      <h2>3.1 Inversión Inicial (Gastos de Una Sola Vez)</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Concepto / Descripción</th>
+              <th>Cantidad</th>
+              <th>Costo Unitario</th>
+              <th>Costo Total</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Computadoras Dell OptiPlex 7070 i7</td><td>5</td><td>$7,800.00</td><td>$39,000.00</td></tr>
+            <tr><td>Tableta Digitalizadora Wacom 11</td><td>1</td><td>$1,000.00</td><td>$1,000.00</td></tr>
+            <tr><td>Escritorios de Trabajo</td><td>5</td><td>$1,000.00</td><td>$5,000.00</td></tr>
+            <tr><td>Sillas Ergonómicas de Oficina</td><td>5</td><td>$1,300.00</td><td>$6,500.00</td></tr>
+            <tr><td>Aire Acondicionado (Unidad Minisplit)</td><td>1</td><td>$4,700.00</td><td>$4,700.00</td></tr>
+            <tr><td>Multicontactos con Protección de Picos</td><td>5</td><td>$180.00</td><td>$900.00</td></tr>
+            <tr><td>Impresora Multifuncional</td><td>1</td><td>$3,300.00</td><td>$3,300.00</td></tr>
+            <tr><td>Hojas y Misceláneos de Papelería</td><td>1</td><td>$1,000.00</td><td>$1,000.00</td></tr>
+            <tr><td>Licencias Dev Kit Iniciales / Registro de Marca</td><td>1</td><td>$8,500.00</td><td>$8,500.00</td></tr>
+            <tr><td>Acondicionamiento de Oficina (cableado, tomas)</td><td>1</td><td>$3,500.00</td><td>$3,500.00</td></tr>
+            <tr class="total-row"><td colspan="3">TOTAL INVERSIÓN INICIAL</td><td>$73,400.00 MXN</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>3.2 Gastos Fijos Mensuales</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Concepto / Descripción</th>
+              <th>Cantidad</th>
+              <th>Costo Unitario</th>
+              <th>Costo Total</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Sueldo - CEO (Sergio Valle)</td><td>1</td><td>$14,000.00</td><td>$14,000.00</td></tr>
+            <tr><td>Sueldo - Director de Desarrollo (David Campos)</td><td>1</td><td>$12,000.00</td><td>$12,000.00</td></tr>
+            <tr><td>Sueldo - Director de Publicidad (Marco Polo)</td><td>1</td><td>$12,000.00</td><td>$12,000.00</td></tr>
+            <tr><td>Sueldo - Desarrollador (Santiago Ortega)</td><td>1</td><td>$12,000.00</td><td>$12,000.00</td></tr>
+            <tr><td>Sueldo - Artista Visual (Jorge Lucero)</td><td>1</td><td>$12,000.00</td><td>$12,000.00</td></tr>
+            <tr><td>Energía Eléctrica (Luz estimado 5 PC + A/C)</td><td>1</td><td>$2,100.00</td><td>$2,100.00</td></tr>
+            <tr><td>Agua Potable y Servicios de Limpieza</td><td>1</td><td>$200.00</td><td>$200.00</td></tr>
+            <tr><td>Internet Comercial de Fibra Óptica</td><td>1</td><td>$1,200.00</td><td>$1,200.00</td></tr>
+            <tr><td>Renta de Local / Estudio (Casa de David)</td><td>1</td><td>$0.00</td><td>$0.00 (Gratuito)</td></tr>
+            <tr><td>Licencia Motor Unity Pro / Team Subscriptions</td><td>1</td><td>$1,200.00</td><td>$1,200.00</td></tr>
+            <tr><td>Licencia Visual Studio Enterprise / Tools</td><td>1</td><td>$500.00</td><td>$500.00</td></tr>
+            <tr><td>Suscripción Adobe Creative Cloud All Apps</td><td>2</td><td>$600.00</td><td>$1,200.00</td></tr>
+            <tr><td>Herramientas Nube y Gestión (GitHub, Figma, Trello/Jira)</td><td>1</td><td>$900.00</td><td>$900.00</td></tr>
+            <tr class="total-row"><td colspan="3">TOTAL GASTOS FIJOS MENSUALES</td><td>$68,300.00 MXN</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>8. Cartera de Servicios</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Servicio / Producto</th>
+              <th>Descripción</th>
+              <th>Tarifa Estimada (MXN)</th>
+              <th>Tiempo Estimado</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Desarrollo de Videojuegos 2D A Medida</strong></td>
+              <td>Diseño y programación completa de juegos 2D (plataformas, RPG, arcade, móviles).</td>
+              <td>$45,000 - $85,000</td>
+              <td>3 a 6 semanas</td>
+            </tr>
+            <tr>
+              <td><strong>Desarrollo de Videojuegos 3D Básicos</strong></td>
+              <td>Juegos y experiencias 3D de baja/mediana complejidad, entornos estilizados y físicas optimizadas.</td>
+              <td>$85,000 - $180,000</td>
+              <td>2 a 4 meses</td>
+            </tr>
+            <tr>
+              <td><strong>Desarrollo de Software en General</strong></td>
+              <td>Aplicaciones interactivas, sistemas a la medida, módulos en C#, plugins y optimización.</td>
+              <td>$25,000 - $38,000</td>
+              <td>1 a 3 semanas</td>
+            </tr>
+            <tr>
+              <td><strong>Gráficos y Arte 2D para Videojuegos</strong></td>
+              <td>Sprites 2D, ilustración de personajes, escenarios, arte conceptual e interfaz (UI/UX).</td>
+              <td>$5,000 - $18,000</td>
+              <td>1 a 2 semanas</td>
+            </tr>
+            <tr>
+              <td><strong>Desarrollo de Títulos Propios (Indie IP)</strong></td>
+              <td>Creación y publicación de videojuegos independientes para Steam, Google Play y consolas.</td>
+              <td>Venta directa / Monetización</td>
+              <td>6 a 12 meses</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- PESTAÑA 5: CONTACTO Y EQUIPO -->
+    <section id="contacto" class="tab-content">
+      <h2>9. Hoja Membretada Oficial y Contacto</h2>
+      <div class="letterhead">
+        <h3>InkMagination Estudios</h3>
+        <p class="slogan" style="color:var(--primary-dark);">"Crea, Imagina, Vive"</p>
+        <p style="margin-top:0.8rem;"><strong>Fecha de constitución académica:</strong> 23 de octubre de 2026</p>
+        <p><strong>Dirección:</strong> Priv. Sur 64, La Paz, Baja California Sur, México</p>
+        <p><strong>Correo:</strong> inkmaginationcliente@gmail.com</p>
+        <p><strong>Sitio Web:</strong> inkmagination.com</p>
+        <p><strong>Teléfono:</strong> +52 555 555 5555</p>
+      </div>
+
+      <h2>Integrantes del Proyecto (PIA)</h2>
+      <div class="card">
+        <p><strong>Institución:</strong> Tecnológico Nacional de México — Instituto Tecnológico de La Paz</p>
+        <p><strong>Materia:</strong> Taller de Administración | <strong>Docente:</strong> Isela Margarita Robles Arias</p>
+        <ul>
+          <li><strong>Jorge Israel Lucero Pérez</strong> — No. Control: 26310505</li>
+          <li><strong>Sergio Fernando Valle Montaño</strong> — No. Control: 26310480</li>
+          <li><strong>David Emanuel Campos Guerrero</strong> — No. Control: 26310478</li>
+        </ul>
+      </div>
+
+      <h2>16. Conclusión</h2>
+      <div class="card highlight">
+        <p>
+          La elaboración de este PIA permite comprender cómo se administran las empresas en sus inicios,
+          las inversiones necesarias, los niveles jerárquicos y la toma de decisiones internas. Asimismo,
+          definir la misión, visión, valores y procesos de dirección fortalece la cultura interna y
+          sienta las bases para posicionar a InkMagination Estudios como una empresa independiente y profesional.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    InkMagination Estudios © 2026 — Proyecto Integrador de Aprendizaje (TecNM Campus La Paz)
+  </footer>
+
+  <script>
+    function openTab(tabId, btn) {
+      document.querySelectorAll('.tab-content').forEach(sec => sec.classList.remove('active'));
+      document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+      document.getElementById(tabId).classList.add('active');
+      btn.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html>
